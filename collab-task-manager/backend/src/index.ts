@@ -1,11 +1,11 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import { Server } from "socket.io";
 import http from "http";
 
 import authRoutes from "./routes/auth.routes";
 import taskRoutes from "./routes/task.routes";
-import { initSocket } from "./sockets/socket";
 
 dotenv.config();
 
@@ -23,11 +23,23 @@ app.get("/health", (_, res) => {
   res.send("Server healthy");
 });
 
-// 🔥 IMPORTANT PART
+// 🔥 Create HTTP server with Express app
 const server = http.createServer(app);
 
-// initialize socket.io
-initSocket(server);
+export const io = new Server(server, {
+  cors: {
+    origin: "http://localhost:5173",
+    credentials: true,
+  },
+});
+
+io.on("connection", (socket) => {
+  console.log("User connected:", socket.id);
+
+  socket.on("disconnect", () => {
+    console.log("User disconnected:", socket.id);
+  });
+});
 
 const PORT = process.env.PORT || 4000;
 

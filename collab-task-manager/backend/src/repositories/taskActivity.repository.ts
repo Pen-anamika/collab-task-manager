@@ -11,3 +11,9 @@ export const createTaskActivity = async (data: {
     data,
   });
 };
+export const getActivitiesForTask = async (taskId: string) => {
+  return prisma.taskActivity.findMany({
+    where: { taskId },
+    orderBy: { createdAt: "desc" },
+  });
+};

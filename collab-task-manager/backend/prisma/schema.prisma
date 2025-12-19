@@ -35,7 +35,7 @@ model User {
 model Task {
   id          String   @id @default(uuid())
   title       String   @db.VarChar(100)
-  description String
+  description String?
   dueDate     DateTime
   priority    Priority
   status      Status   @default(TODO)
@@ -61,7 +61,7 @@ model TaskActivity {
   performedBy String
   createdAt   DateTime @default(now())
 
-  task Task @relation(fields: [taskId], references: [id])
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
 
   @@index([taskId])
 }

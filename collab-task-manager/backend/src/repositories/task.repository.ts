@@ -59,3 +59,14 @@ export const updateTaskStatus = async (
     data: { status },
   });
 };
+export const deleteTask = async (taskId: string, userId: string) => {
+  return prisma.task.deleteMany({
+    where: {
+      id: taskId,
+      OR: [
+        { creatorId: userId },
+        { assignedToId: userId },
+      ],
+    },
+  });
+};
